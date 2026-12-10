@@ -10,6 +10,9 @@ trap 'rm -rf "$stage"' EXIT
 app="$stage/Codex Pulse 单机版.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp Info.plist "$app/Contents/Info.plist"
+icon="$(plutil -extract CFBundleIconFile raw -o - "$app/Contents/Info.plist")"
+cp "Resources/$icon" "$app/Contents/Resources/$icon"
+iconutil -c iconset "$app/Contents/Resources/$icon" -o "$stage/check.iconset"
 ssl_policy="$("$python_bin" -c 'from pathlib import Path; import ssl; print(Path(ssl.__file__).with_name("codex-rejected-cas.pem"))')"
 extras=()
 if [[ -f "$ssl_policy" ]]; then extras+=(--add-data "$ssl_policy:."); fi
